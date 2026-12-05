@@ -1,0 +1,26 @@
+# Local secrets and environments
+.env
+.env.*
+!.env.example
+.venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+
+# Datasets, weights, outputs, and caches
+data/
+datasets/
+checkpoints/
+outputs/
+wandb/
+.cache/
+*.safetensors
+*.pt
+*.pth
+*.mp4
+*.mov
+
+# Local credentials and private settings
+*.local.yaml
+*.local.yml
+*.local.json
