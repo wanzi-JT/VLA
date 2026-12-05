@@ -168,7 +168,11 @@ recap-reproduction/
 │   ├── algorithm.md
 │   ├── data_schema.md
 │   ├── decisions.md
+│   ├── sync_workflow.md
+│   ├── runbooks/
+│   ├── server/
 │   └── logs/
+├── evidence/             # 脱敏日志与不含权重分片的身份清单
 ├── configs/
 ├── scripts/
 ├── src/recap/
@@ -176,9 +180,9 @@ recap-reproduction/
 └── experiments/
 ```
 
-PROJECT_PLAN.md 为本文件；PROGRESS.md 记录实际进度；AGENTS.md 保存 Codex 持续协作指令。docs/logs/YYYY-MM-DD.md 记录每日操作。experiments 只保存脱敏配置、指标和小型报告。原始视频、数据、权重、虚拟环境、缓存、密钥和厂家私有代码不进入 Git；仓库建议先设为 Private，并确认实验室知识产权和数据权限。不要提交服务器地址、用户名或认证信息。
+PROJECT_PLAN.md 为本文件；PROGRESS.md 记录实际进度；AGENTS.md 保存 Codex 持续协作指令。docs/logs/YYYY-MM-DD.md 记录每日操作，服务器新运行记录放 docs/logs/server/。docs/sync_workflow.md 说明双机同步与目录规则。experiments 只保存脱敏配置、指标和小型报告。原始视频、数据、权重、虚拟环境、缓存、密钥和厂家私有代码不进入 Git；仓库建议先设为 Private，并确认实验室知识产权和数据权限。不要提交服务器地址、用户名或认证信息。
 
-建议 .gitignore 覆盖 .env、.venv/、**pycache**/、data/、datasets/、checkpoints/、outputs/、wandb/、*.safetensors、*.pt、*.pth、*.mp4；提交前仍须人工检查 git diff --cached。
+建议 .gitignore 覆盖 .env、.venv/、**pycache**/、data/、datasets/、checkpoint/、checkpoints/、outputs/、*.npz、*.tar、*.safetensors、*.pt、*.pth、*.mp4；提交前仍须人工检查 git diff --cached。
 
 提交示例：docs: record day 1 environment audit；feat: add return calculation；test: verify episode boundaries。每次完成一个可验证任务后提交，禁止自动 push、force push 或覆盖他人工作。由用户确认后推送到已授权的远端。
 

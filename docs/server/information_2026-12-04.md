@@ -1,6 +1,8 @@
 # RECAP 复现项目：GPU 服务器信息交付文档
 
-- 文档性质：信息类交付文档，填写 `docs/recap_server_handoff_cn.md` 第 3 节“一次性收齐的资料”清单
+原始交付文件：[DOCX](information_2026-12-04.docx)。本报告引用的服务日志已归档至 [2026-12-04 证据](../../evidence/server/2026-12-04/tron2-policy.log)。
+
+- 文档性质：信息类交付文档，填写 `docs/server/handoff.md` 第 3 节“一次性收齐的资料”清单
 - 版本：v2.0（2026-12-04）
 - 生成时间：2026-12-04 23:55（Asia/Shanghai）
 - 时间口径：本文所有时间均为 Asia/Shanghai（UTC+8）
@@ -429,7 +431,7 @@ PY
 
 ```bash
 journalctl --user -u tron2-policy --since "2026-12-04 00:00" --no-pager \
-  > docs/evidence/journal-tron2-policy-20261204.log
+  > evidence/server/2026-12-04/tron2-policy.log
 # 已归档：319 行，SHA-256 29b2cd648a24d4d18131888a72fd130223d18ea8d5a9075b8528413a44e14bae
 ```
 
@@ -474,7 +476,7 @@ journalctl --user -u tron2-policy --since "2026-12-04 00:00" --no-pager \
 
 | 证据 | 路径 |
 | --- | --- |
-| 服务加载/自检日志 | `journalctl --user -u tron2-policy`（2026-12-04 17:02–21:06）；已归档 `docs/evidence/journal-tron2-policy-20261204.log`（`29b2cd64…14bae`） |
+| 服务加载/自检日志 | `journalctl --user -u tron2-policy`（2026-12-04 17:02–21:06）；已归档 `evidence/server/2026-12-04/tron2-policy.log`（`29b2cd64…14bae`） |
 | 服务单元 | `~/.config/systemd/user/tron2-policy.service` |
 | 目标权重 | `~/tron2_a4000_jax/checkpoint/lychee_v4_mix_20000/` |
 | 归一化 | `~/tron2_a4000_jax/checkpoint/lychee_v4_mix_20000/assets/{training_dataset,input}/norm_stats.json` |

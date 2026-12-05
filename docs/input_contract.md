@@ -23,4 +23,4 @@
 - `/home/wanzi/VLA/src/openpi/policies/tron2_policy.py`：相机名映射、CHW→HWC、18D 状态/动作约束。
 - `/home/wanzi/VLA/src/openpi/transforms.py`、`src/openpi/models/tokenizer.py`、`src/openpi/models/pi0_config.py`：归一化、离散状态、token 长度及 32D/50 步模型规格。
 - `/home/wanzi/VLA/docs/tron2_a4000_jax.md`、`docs/lychee_project_guide_cn.md`：旧部署的字段顺序、绝对动作及频率记录；不视为目标权重的实测结果。
-- `../recap_server_information_cn.md`、`../evidence/journal-tron2-policy-20261204.log`、`../checkpoint_manifest_lychee_v4_mix_20000/`：此次从个人 GitHub 仓库合入的服务器交付记录、日志和不含完整权重的身份清单。
+- `server/information_2026-12-04.md`、`../evidence/server/2026-12-04/tron2-policy.log`、`../evidence/checkpoint-manifests/lychee_v4_mix_20000/`：此次从个人 GitHub 仓库合入的服务器交付记录、日志和不含完整权重的身份清单。

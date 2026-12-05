@@ -1,6 +1,8 @@
 # RECAP 复现项目：GPU 服务器交接清单
 
-> 2026-12-05 更新：仓库根目录新增 `recap_server_information_cn.md`、`evidence/journal-tron2-policy-20261204.log` 和 `checkpoint_manifest_lychee_v4_mix_20000/`。其中的服务器记录显示目标权重已在 2026-12-04 完成离线自检；下文“目标权重尚无推理记录”是当时状态，已被新交付证据更新。checkpoint manifest 仅含 49 个文件中的 9 个，缺少 40 个数据分片，不能在本机加载推理。具体输入契约见 `docs/input_contract.md`。
+2026-12-04 的实际资料见[服务器信息交付文档](information_2026-12-04.md)；本文件保留最初的交接要求与当时状态。
+
+> 2026-12-05 更新：新增 `information_2026-12-04.md`、`../../evidence/server/2026-12-04/tron2-policy.log` 和 `../../evidence/checkpoint-manifests/lychee_v4_mix_20000/`。其中的服务器记录显示目标权重已在 2026-12-04 完成离线自检；下文“目标权重尚无推理记录”是当时状态，已被新交付证据更新。checkpoint manifest 仅含 49 个文件中的 9 个，缺少 40 个数据分片，不能在本机加载推理。具体输入契约见 `../input_contract.md`。
 
 记录日期：2026-12-04（Asia/Shanghai）
 用途：让大部分算法和数据接口开发在本机进行，只在需要真实权重、GPU 性能或机器人接口时到服务器做阶段性验收。本文可提交到 GitHub；服务器地址、登录名、密钥、原始数据和权重不写入仓库。

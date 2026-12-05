@@ -1,13 +1,26 @@
-# VLA：π₀.₅ 基线上的 RECAP 复现
+# VLA：基于 π₀.₅ 的 RECAP 复现
 
-本仓库用于在独立 OpenPI π₀.₅ 基线上研究 RECAP 方法，并记录 TRON 2 荔枝采摘任务的可复现证据。当前阶段只完成环境盘点和独立工程；不把本实现称作官方 π*₀.₆。
+本仓库保存个人项目的计划、代码（后续加入）和可分享的验收记录。上游 OpenPI 位于独立 checkout；完整 checkpoint、原始录制样本、机器人配置和凭据不进入 Git。当前正在执行 W01-D03 服务器离线推理复验；已有服务器旧日志，尚无本轮结果。研究目标是 RECAP-inspired reproduction，不将其称作官方 π*₀.₆ 实现。
 
-- [总体计划](PROJECT_PLAN.md)
-- [执行进度](PROGRESS.md)
-- [服务器交接文档](docs/recap_server_handoff_cn.md)
-- [OpenPI 固定版本](docs/openpi_upstream.md)
-- [环境报告](docs/environment.md)
-- [技术决策](docs/decisions.md)
-- [每日记录](docs/logs/2026-12-05.md)
+## 从这里开始
 
-上游源码存放于独立本机目录 `~/openpi-recap`，未复制到本仓库。虚拟环境已创建但项目依赖未安装；真实权重推理和训练尚未执行。
+- [总体计划](PROJECT_PLAN.md) · [当前进度](PROGRESS.md) · [协作约定](AGENTS.md)
+- [双机同步规则](docs/sync_workflow.md)：本机和服务器如何交接文件、哪些内容不能上传
+- [Day 3 服务器离线推理清单](docs/runbooks/w01_d03_server_inference.md)
+- [服务器交接清单](docs/server/handoff.md) · [2026-12-04 服务器信息](docs/server/information_2026-12-04.md)
+- [输入契约](docs/input_contract.md) · [OpenPI 固定版本](docs/openpi_upstream.md) · [环境报告](docs/environment.md)
+- [技术决策](docs/decisions.md) · [每日记录](docs/logs/)
+
+## 目录约定
+
+```text
+docs/                       计划执行所需的人可读文档
+  runbooks/                 按步骤执行的操作与验收清单
+  server/                   服务器交接报告及原始交付文档
+  logs/                     每日进度；服务器新运行记录放 logs/server/
+evidence/                   已脱敏、可核对的小型证据
+  server/YYYY-MM-DD/        服务器运行日志摘录
+  checkpoint-manifests/     checkpoint 身份清单；不是可加载的权重
+```
+
+仓库根目录只保留入口文件。后续算法代码按 [总体计划](PROJECT_PLAN.md) 放入 `src/recap/`，配置、脚本、测试与实验摘要分别放入 `configs/`、`scripts/`、`tests/`、`experiments/`；这些目录尚未创建，不表示相关工作已完成。

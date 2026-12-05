@@ -4,9 +4,9 @@
 
 ## 为什么在服务器跑
 
-完整 Orbax checkpoint 位于服务器 `~/tron2_a4000_jax/checkpoint/lychee_v4_mix_20000/`，约 12.4 GB。个人 GitHub 仓库里的 `checkpoint_manifest_lychee_v4_mix_20000/` 只是身份清单，缺少 40 个参数数据分片，不能加载模型。本轮只做**录制样本的离线推理**；不启动训练、不连接或控制机器人、不使用 `switch_ckpt.sh` 切换当前服务。
+完整 Orbax checkpoint 位于服务器 `~/tron2_a4000_jax/checkpoint/lychee_v4_mix_20000/`，约 12.4 GB。个人 GitHub 仓库里的 `evidence/checkpoint-manifests/lychee_v4_mix_20000/` 只是身份清单，缺少 40 个参数数据分片，不能加载模型。本轮只做**录制样本的离线推理**；不启动训练、不连接或控制机器人、不使用 `switch_ckpt.sh` 切换当前服务。
 
-已有证据与边界见 `../recap_server_information_cn.md` §8；本单第 3 节列出必须核对的输入输出字段。服务器实际运行入口 `~/Tron2_DSH/serve_tron2_jax_auto.py` 未纳入个人仓库，故必须记录该文件 SHA-256；不能用本机 OpenPI commit 代替它。
+已有证据与边界见 `../server/information_2026-12-04.md` §8；本单第 3 节列出必须核对的输入输出字段。服务器实际运行入口 `~/Tron2_DSH/serve_tron2_jax_auto.py` 未纳入个人仓库，故必须记录该文件 SHA-256；不能用本机 OpenPI commit 代替它。
 
 ## 执行前提
 
@@ -113,4 +113,4 @@ GPU 运行后显存、峰值显存（未监测写 NOT MEASURED）：
 
 ## 4. 同步回个人仓库
 
-把**脱敏的运行记录和必要日志摘录**放到个人仓库 `docs/logs/` 或 `evidence/`，再同步 GitHub；保留本轮命令、输出与哈希。不要上传完整 checkpoint、录制 `npz`、原始图像、机器人地址、凭据或未脱敏控制日志。同步后在本机更新 `PROGRESS.md`：本轮 `PASS` 才能写“目标权重离线推理复验通过”；若 `BLOCKED`，写清 GPU 占用或入口差异。
+把**脱敏的运行记录**放到个人仓库 `docs/logs/server/`，必要的日志摘录放 `evidence/server/<日期>/`，再按 `docs/sync_workflow.md` 同步 GitHub；保留本轮命令、输出与哈希。不要上传完整 checkpoint、录制 `npz`、原始图像、机器人地址、凭据或未脱敏控制日志。同步后在本机更新 `PROGRESS.md`：本轮 `PASS` 才能写“目标权重离线推理复验通过”；若 `BLOCKED`，写清 GPU 占用或入口差异。
