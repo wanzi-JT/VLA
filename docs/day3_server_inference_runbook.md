@@ -6,7 +6,7 @@
 
 完整 Orbax checkpoint 位于服务器 `~/tron2_a4000_jax/checkpoint/lychee_v4_mix_20000/`，约 12.4 GB。个人 GitHub 仓库里的 `checkpoint_manifest_lychee_v4_mix_20000/` 只是身份清单，缺少 40 个参数数据分片，不能加载模型。本轮只做**录制样本的离线推理**；不启动训练、不连接或控制机器人、不使用 `switch_ckpt.sh` 切换当前服务。
 
-已有证据与边界见 `../recap_server_information_cn.md` §8，输入契约见 `input_contract.md`。服务器实际运行入口 `~/Tron2_DSH/serve_tron2_jax_auto.py` 未纳入个人仓库，故必须记录该文件 SHA-256；不能用本机 OpenPI commit 代替它。
+已有证据与边界见 `../recap_server_information_cn.md` §8；本单第 3 节列出必须核对的输入输出字段。服务器实际运行入口 `~/Tron2_DSH/serve_tron2_jax_auto.py` 未纳入个人仓库，故必须记录该文件 SHA-256；不能用本机 OpenPI commit 代替它。
 
 ## 执行前提
 
