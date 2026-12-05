@@ -1,0 +1,319 @@
+12月 04 17:02:45 ubuntu systemd[4299]: tron2-policy.service: Current command vanished from the unit file, execution of the command list won't be resumed.
+12月 04 17:02:45 ubuntu systemd[4299]: Stopping TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003)...
+12月 04 17:02:45 ubuntu bash[550973]: INFO:websockets.server:server closing
+12月 04 17:02:45 ubuntu bash[550973]: INFO:websockets.server:server closed
+12月 04 17:02:45 ubuntu bash[550973]: Traceback (most recent call last):
+12月 04 17:02:45 ubuntu bash[550973]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 118, in run
+12月 04 17:02:45 ubuntu bash[550973]:     return self._loop.run_until_complete(task)
+12月 04 17:02:45 ubuntu bash[550973]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12月 04 17:02:45 ubuntu bash[550973]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+12月 04 17:02:45 ubuntu bash[550973]:     return future.result()
+12月 04 17:02:45 ubuntu bash[550973]:            ^^^^^^^^^^^^^^^
+12月 04 17:02:45 ubuntu bash[550973]:   File "/home/lizhi/tron2_a4000_jax/src/openpi/serving/websocket_policy_server.py", line 46, in run
+12月 04 17:02:45 ubuntu bash[550973]:     await server.serve_forever()
+12月 04 17:02:45 ubuntu bash[550973]:   File "/home/lizhi/tron2_a4000_jax/.venv-jax/lib/python3.11/site-packages/websockets/asyncio/server.py", line 540, in serve_forever
+12月 04 17:02:46 ubuntu bash[550973]:     await self.server.serve_forever()
+12月 04 17:02:46 ubuntu bash[550973]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 370, in serve_forever
+12月 04 17:02:46 ubuntu bash[550973]:     await self._serving_forever_fut
+12月 04 17:02:46 ubuntu bash[550973]: asyncio.exceptions.CancelledError
+12月 04 17:02:46 ubuntu bash[550973]: During handling of the above exception, another exception occurred:
+12月 04 17:02:46 ubuntu bash[550973]: Traceback (most recent call last):
+12月 04 17:02:46 ubuntu bash[550973]:   File "/home/lizhi/Tron2_DSH/serve_tron2_jax_auto.py", line 228, in <module>
+12月 04 17:02:46 ubuntu bash[550973]:     main()
+12月 04 17:02:46 ubuntu bash[550973]:   File "/home/lizhi/Tron2_DSH/serve_tron2_jax_auto.py", line 223, in main
+12月 04 17:02:46 ubuntu bash[550973]:     WebsocketPolicyServer(policy, host=args.host, port=args.port, metadata=policy.metadata).serve_forever()
+12月 04 17:02:46 ubuntu bash[550973]:   File "/home/lizhi/tron2_a4000_jax/src/openpi/serving/websocket_policy_server.py", line 35, in serve_forever
+12月 04 17:02:46 ubuntu bash[550973]:     asyncio.run(self.run())
+12月 04 17:02:46 ubuntu bash[550973]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 190, in run
+12月 04 17:02:46 ubuntu bash[550973]:     return runner.run(main)
+12月 04 17:02:46 ubuntu bash[550973]:            ^^^^^^^^^^^^^^^^
+12月 04 17:02:46 ubuntu bash[550973]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 123, in run
+12月 04 17:02:46 ubuntu bash[550973]:     raise KeyboardInterrupt()
+12月 04 17:02:46 ubuntu bash[550973]: KeyboardInterrupt
+12月 04 17:02:47 ubuntu systemd[4299]: Stopped TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003).
+12月 04 17:02:47 ubuntu systemd[4299]: tron2-policy.service: Consumed 6min 1.648s CPU time.
+12月 04 17:02:48 ubuntu systemd[4299]: Started TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003).
+12月 04 17:02:48 ubuntu bash[639915]: [ckpt] PATH        /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_10000
+12月 04 17:02:48 ubuntu bash[639915]: [ckpt] FILES       46   SIZE 12.4 GB
+12月 04 17:02:48 ubuntu bash[639915]: [ckpt] DIMS        state=18 actions=18
+12月 04 17:02:48 ubuntu bash[639915]: [ckpt] LAYOUT      ['left_arm', 'left_gripper', 'right_arm', 'right_gripper', 'head']
+12月 04 17:02:48 ubuntu bash[639915]: [ckpt] PROFILE     state_dim: 18
+12月 04 17:02:48 ubuntu bash[639915]: [ckpt]             state_layout: ['left_arm', 'left_gripper', 'right_arm', 'right_gripper', 'head']
+12月 04 17:02:48 ubuntu bash[639915]: [ckpt] SERVE       18 维可直接用 scripts/jax_inference/run.sh，或统一用 serve_tron2_jax_auto.py
+12月 04 17:02:48 ubuntu bash[639915]: [ckpt]
+12月 04 17:02:48 ubuntu bash[639915]: [ckpt] RESULT      OK（可以起服务）
+12月 04 17:02:48 ubuntu bash[639904]: [serve] checkpoint/lychee_v4_mix_10000 on 127.0.0.1:8003 (free 15959 MiB)
+12月 04 17:02:51 ubuntu bash[639904]: JAX 0.5.3: NVIDIA RTX A4000; loading /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_10000
+12月 04 17:02:51 ubuntu bash[639904]: DIMS state_dim=18 action_dim=18 (norm_stats 18/18)
+12月 04 17:02:51 ubuntu bash[639904]: NORM_STATS /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_10000/assets/training_dataset/norm_stats.json
+12月 04 17:02:51 ubuntu bash[639904]: OBSERVATION sample:assets/recorded_obs.npz
+12月 04 17:03:16 ubuntu bash[639904]: JAX_GPU_PASS {"gpu": "NVIDIA RTX A4000", "prompt": "", "actions": [50, 18], "finite": true, "standard_first_s": 4.123, "rtc_first_s": 4.57, "rtc_warm_s": 0.328, "robot_commands_sent": 0}
+12月 04 17:03:16 ubuntu bash[639904]: Listening on 127.0.0.1:8003
+12月 04 17:03:16 ubuntu bash[639904]: INFO:websockets.server:server listening on 127.0.0.1:8003
+12月 04 17:03:39 ubuntu systemd[4299]: Stopping TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003)...
+12月 04 17:03:39 ubuntu bash[639904]: INFO:websockets.server:server closing
+12月 04 17:03:39 ubuntu bash[639904]: INFO:websockets.server:server closed
+12月 04 17:03:39 ubuntu bash[639904]: Traceback (most recent call last):
+12月 04 17:03:39 ubuntu bash[639904]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 118, in run
+12月 04 17:03:39 ubuntu bash[639904]:     return self._loop.run_until_complete(task)
+12月 04 17:03:39 ubuntu bash[639904]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12月 04 17:03:39 ubuntu bash[639904]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+12月 04 17:03:39 ubuntu bash[639904]:     return future.result()
+12月 04 17:03:39 ubuntu bash[639904]:            ^^^^^^^^^^^^^^^
+12月 04 17:03:39 ubuntu bash[639904]:   File "/home/lizhi/tron2_a4000_jax/src/openpi/serving/websocket_policy_server.py", line 46, in run
+12月 04 17:03:39 ubuntu bash[639904]:     await server.serve_forever()
+12月 04 17:03:39 ubuntu bash[639904]:   File "/home/lizhi/tron2_a4000_jax/.venv-jax/lib/python3.11/site-packages/websockets/asyncio/server.py", line 540, in serve_forever
+12月 04 17:03:39 ubuntu bash[639904]:     await self.server.serve_forever()
+12月 04 17:03:39 ubuntu bash[639904]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 370, in serve_forever
+12月 04 17:03:39 ubuntu bash[639904]:     await self._serving_forever_fut
+12月 04 17:03:39 ubuntu bash[639904]: asyncio.exceptions.CancelledError
+12月 04 17:03:39 ubuntu bash[639904]: During handling of the above exception, another exception occurred:
+12月 04 17:03:39 ubuntu bash[639904]: Traceback (most recent call last):
+12月 04 17:03:39 ubuntu bash[639904]:   File "/home/lizhi/Tron2_DSH/serve_tron2_jax_auto.py", line 228, in <module>
+12月 04 17:03:39 ubuntu bash[639904]:     main()
+12月 04 17:03:39 ubuntu bash[639904]:   File "/home/lizhi/Tron2_DSH/serve_tron2_jax_auto.py", line 223, in main
+12月 04 17:03:39 ubuntu bash[639904]:     WebsocketPolicyServer(policy, host=args.host, port=args.port, metadata=policy.metadata).serve_forever()
+12月 04 17:03:39 ubuntu bash[639904]:   File "/home/lizhi/tron2_a4000_jax/src/openpi/serving/websocket_policy_server.py", line 35, in serve_forever
+12月 04 17:03:39 ubuntu bash[639904]:     asyncio.run(self.run())
+12月 04 17:03:39 ubuntu bash[639904]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 190, in run
+12月 04 17:03:39 ubuntu bash[639904]:     return runner.run(main)
+12月 04 17:03:39 ubuntu bash[639904]:            ^^^^^^^^^^^^^^^^
+12月 04 17:03:39 ubuntu bash[639904]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 123, in run
+12月 04 17:03:39 ubuntu bash[639904]:     raise KeyboardInterrupt()
+12月 04 17:03:39 ubuntu bash[639904]: KeyboardInterrupt
+12月 04 17:03:40 ubuntu systemd[4299]: Stopped TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003).
+12月 04 17:03:40 ubuntu systemd[4299]: tron2-policy.service: Consumed 1min 15.806s CPU time.
+12月 04 17:03:41 ubuntu systemd[4299]: Started TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003).
+12月 04 17:03:41 ubuntu bash[640266]: [serve] checkpoint/lychee_v4_mix_10000 on 127.0.0.1:8003 (free 15959 MiB)
+12月 04 17:03:43 ubuntu bash[640266]: JAX 0.5.3: NVIDIA RTX A4000; loading /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_10000
+12月 04 17:03:43 ubuntu bash[640266]: DIMS state_dim=18 action_dim=18 (norm_stats 18/18)
+12月 04 17:03:43 ubuntu bash[640266]: NORM_STATS /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_10000/assets/training_dataset/norm_stats.json
+12月 04 17:03:43 ubuntu bash[640266]: OBSERVATION sample:assets/recorded_obs.npz
+12月 04 17:04:18 ubuntu bash[640266]: JAX_GPU_PASS {"gpu": "NVIDIA RTX A4000", "prompt": "", "actions": [50, 18], "finite": true, "standard_first_s": 9.662, "rtc_first_s": 7.832, "rtc_warm_s": 0.325, "robot_commands_sent": 0}
+12月 04 17:04:18 ubuntu bash[640266]: Listening on 127.0.0.1:8003
+12月 04 17:04:18 ubuntu bash[640266]: INFO:websockets.server:server listening on 127.0.0.1:8003
+12月 04 17:04:19 ubuntu bash[640266]: INFO:websockets.server:connection rejected (200 OK)
+12月 04 17:14:53 ubuntu bash[640266]: INFO:websockets.server:connection open
+12月 04 17:15:28 ubuntu bash[640266]: INFO:websockets.server:connection open
+12月 04 17:18:49 ubuntu bash[640266]: INFO:websockets.server:connection open
+12月 04 17:21:08 ubuntu bash[640266]: INFO:websockets.server:connection open
+12月 04 19:07:25 ubuntu systemd[4299]: tron2-policy.service: Current command vanished from the unit file, execution of the command list won't be resumed.
+12月 04 19:07:25 ubuntu systemd[4299]: Stopping TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003)...
+12月 04 19:07:25 ubuntu bash[640266]: INFO:websockets.server:server closing
+12月 04 19:07:25 ubuntu bash[640266]: INFO:websockets.server:server closed
+12月 04 19:07:25 ubuntu bash[640266]: Traceback (most recent call last):
+12月 04 19:07:25 ubuntu bash[640266]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 118, in run
+12月 04 19:07:25 ubuntu bash[640266]:     return self._loop.run_until_complete(task)
+12月 04 19:07:25 ubuntu bash[640266]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12月 04 19:07:25 ubuntu bash[640266]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+12月 04 19:07:25 ubuntu bash[640266]:     return future.result()
+12月 04 19:07:25 ubuntu bash[640266]:            ^^^^^^^^^^^^^^^
+12月 04 19:07:25 ubuntu bash[640266]:   File "/home/lizhi/tron2_a4000_jax/src/openpi/serving/websocket_policy_server.py", line 46, in run
+12月 04 19:07:25 ubuntu bash[640266]:     await server.serve_forever()
+12月 04 19:07:25 ubuntu bash[640266]:   File "/home/lizhi/tron2_a4000_jax/.venv-jax/lib/python3.11/site-packages/websockets/asyncio/server.py", line 540, in serve_forever
+12月 04 19:07:25 ubuntu bash[640266]:     await self.server.serve_forever()
+12月 04 19:07:25 ubuntu bash[640266]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 370, in serve_forever
+12月 04 19:07:25 ubuntu bash[640266]:     await self._serving_forever_fut
+12月 04 19:07:25 ubuntu bash[640266]: asyncio.exceptions.CancelledError
+12月 04 19:07:25 ubuntu bash[640266]: During handling of the above exception, another exception occurred:
+12月 04 19:07:25 ubuntu bash[640266]: Traceback (most recent call last):
+12月 04 19:07:25 ubuntu bash[640266]:   File "/home/lizhi/Tron2_DSH/serve_tron2_jax_auto.py", line 228, in <module>
+12月 04 19:07:25 ubuntu bash[640266]:     main()
+12月 04 19:07:25 ubuntu bash[640266]:   File "/home/lizhi/Tron2_DSH/serve_tron2_jax_auto.py", line 223, in main
+12月 04 19:07:25 ubuntu bash[640266]:     WebsocketPolicyServer(policy, host=args.host, port=args.port, metadata=policy.metadata).serve_forever()
+12月 04 19:07:25 ubuntu bash[640266]:   File "/home/lizhi/tron2_a4000_jax/src/openpi/serving/websocket_policy_server.py", line 35, in serve_forever
+12月 04 19:07:25 ubuntu bash[640266]:     asyncio.run(self.run())
+12月 04 19:07:25 ubuntu bash[640266]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 190, in run
+12月 04 19:07:25 ubuntu bash[640266]:     return runner.run(main)
+12月 04 19:07:25 ubuntu bash[640266]:            ^^^^^^^^^^^^^^^^
+12月 04 19:07:25 ubuntu bash[640266]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 123, in run
+12月 04 19:07:25 ubuntu bash[640266]:     raise KeyboardInterrupt()
+12月 04 19:07:25 ubuntu bash[640266]: KeyboardInterrupt
+12月 04 19:07:27 ubuntu systemd[4299]: Stopped TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003).
+12月 04 19:07:27 ubuntu systemd[4299]: tron2-policy.service: Consumed 2min 2.270s CPU time.
+12月 04 19:07:27 ubuntu systemd[4299]: Started TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003).
+12月 04 19:07:27 ubuntu bash[646428]: [ckpt] PATH        /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_25000
+12月 04 19:07:27 ubuntu bash[646428]: [ckpt] FILES       42   SIZE 12.4 GB
+12月 04 19:07:27 ubuntu bash[646428]: [ckpt] DIMS        state=18 actions=18
+12月 04 19:07:27 ubuntu bash[646428]: [ckpt] LAYOUT      ['left_arm', 'left_gripper', 'right_arm', 'right_gripper', 'head']
+12月 04 19:07:27 ubuntu bash[646428]: [ckpt] PROFILE     state_dim: 18
+12月 04 19:07:27 ubuntu bash[646428]: [ckpt]             state_layout: ['left_arm', 'left_gripper', 'right_arm', 'right_gripper', 'head']
+12月 04 19:07:27 ubuntu bash[646428]: [ckpt] SERVE       18 维可直接用 scripts/jax_inference/run.sh，或统一用 serve_tron2_jax_auto.py
+12月 04 19:07:27 ubuntu bash[646428]: [ckpt]
+12月 04 19:07:27 ubuntu bash[646428]: [ckpt] RESULT      OK（可以起服务）
+12月 04 19:07:27 ubuntu bash[646413]: [serve] checkpoint/lychee_v4_mix_25000 on 127.0.0.1:8003 (free 15959 MiB)
+12月 04 19:07:28 ubuntu bash[646413]: JAX 0.5.3: NVIDIA RTX A4000; loading /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_25000
+12月 04 19:07:28 ubuntu bash[646413]: DIMS state_dim=18 action_dim=18 (norm_stats 18/18)
+12月 04 19:07:28 ubuntu bash[646413]: NORM_STATS /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_25000/assets/training_dataset/norm_stats.json
+12月 04 19:07:28 ubuntu bash[646413]: OBSERVATION sample:assets/recorded_obs.npz
+12月 04 19:07:48 ubuntu bash[646413]: JAX_GPU_PASS {"gpu": "NVIDIA RTX A4000", "prompt": "", "actions": [50, 18], "finite": true, "standard_first_s": 4.154, "rtc_first_s": 4.512, "rtc_warm_s": 0.326, "robot_commands_sent": 0}
+12月 04 19:07:48 ubuntu bash[646413]: Listening on 127.0.0.1:8003
+12月 04 19:07:48 ubuntu bash[646413]: INFO:websockets.server:server listening on 127.0.0.1:8003
+12月 04 19:07:50 ubuntu bash[646413]: INFO:websockets.server:connection rejected (200 OK)
+12月 04 19:08:03 ubuntu bash[646413]: INFO:websockets.server:connection rejected (200 OK)
+12月 04 19:08:36 ubuntu bash[646413]: INFO:websockets.server:connection open
+12月 04 19:09:01 ubuntu bash[646413]: INFO:websockets.server:connection open
+12月 04 19:11:31 ubuntu bash[646413]: INFO:websockets.server:connection open
+12月 04 19:13:48 ubuntu bash[646413]: INFO:websockets.server:connection open
+12月 04 19:15:09 ubuntu bash[646413]: INFO:websockets.server:connection open
+12月 04 19:17:10 ubuntu bash[646413]: INFO:websockets.server:connection open
+12月 04 19:22:00 ubuntu bash[646413]: INFO:websockets.server:connection open
+12月 04 19:23:35 ubuntu bash[646413]: INFO:websockets.server:connection open
+12月 04 19:24:51 ubuntu bash[646413]: INFO:websockets.server:connection open
+12月 04 19:47:59 ubuntu systemd[4299]: tron2-policy.service: Current command vanished from the unit file, execution of the command list won't be resumed.
+12月 04 19:47:59 ubuntu systemd[4299]: Stopping TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003)...
+12月 04 19:47:59 ubuntu bash[646413]: INFO:websockets.server:server closing
+12月 04 19:47:59 ubuntu bash[646413]: INFO:websockets.server:server closed
+12月 04 19:47:59 ubuntu bash[646413]: Traceback (most recent call last):
+12月 04 19:47:59 ubuntu bash[646413]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 118, in run
+12月 04 19:47:59 ubuntu bash[646413]:     return self._loop.run_until_complete(task)
+12月 04 19:47:59 ubuntu bash[646413]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12月 04 19:47:59 ubuntu bash[646413]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+12月 04 19:47:59 ubuntu bash[646413]:     return future.result()
+12月 04 19:47:59 ubuntu bash[646413]:            ^^^^^^^^^^^^^^^
+12月 04 19:47:59 ubuntu bash[646413]:   File "/home/lizhi/tron2_a4000_jax/src/openpi/serving/websocket_policy_server.py", line 46, in run
+12月 04 19:47:59 ubuntu bash[646413]:     await server.serve_forever()
+12月 04 19:47:59 ubuntu bash[646413]:   File "/home/lizhi/tron2_a4000_jax/.venv-jax/lib/python3.11/site-packages/websockets/asyncio/server.py", line 540, in serve_forever
+12月 04 19:47:59 ubuntu bash[646413]:     await self.server.serve_forever()
+12月 04 19:47:59 ubuntu bash[646413]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 370, in serve_forever
+12月 04 19:47:59 ubuntu bash[646413]:     await self._serving_forever_fut
+12月 04 19:47:59 ubuntu bash[646413]: asyncio.exceptions.CancelledError
+12月 04 19:47:59 ubuntu bash[646413]: During handling of the above exception, another exception occurred:
+12月 04 19:47:59 ubuntu bash[646413]: Traceback (most recent call last):
+12月 04 19:47:59 ubuntu bash[646413]:   File "/home/lizhi/Tron2_DSH/serve_tron2_jax_auto.py", line 228, in <module>
+12月 04 19:47:59 ubuntu bash[646413]:     main()
+12月 04 19:47:59 ubuntu bash[646413]:   File "/home/lizhi/Tron2_DSH/serve_tron2_jax_auto.py", line 223, in main
+12月 04 19:47:59 ubuntu bash[646413]:     WebsocketPolicyServer(policy, host=args.host, port=args.port, metadata=policy.metadata).serve_forever()
+12月 04 19:47:59 ubuntu bash[646413]:   File "/home/lizhi/tron2_a4000_jax/src/openpi/serving/websocket_policy_server.py", line 35, in serve_forever
+12月 04 19:47:59 ubuntu bash[646413]:     asyncio.run(self.run())
+12月 04 19:47:59 ubuntu bash[646413]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 190, in run
+12月 04 19:47:59 ubuntu bash[646413]:     return runner.run(main)
+12月 04 19:47:59 ubuntu bash[646413]:            ^^^^^^^^^^^^^^^^
+12月 04 19:47:59 ubuntu bash[646413]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 123, in run
+12月 04 19:47:59 ubuntu bash[646413]:     raise KeyboardInterrupt()
+12月 04 19:47:59 ubuntu bash[646413]: KeyboardInterrupt
+12月 04 19:48:00 ubuntu systemd[4299]: Stopped TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003).
+12月 04 19:48:00 ubuntu systemd[4299]: tron2-policy.service: Consumed 2min 59.294s CPU time.
+12月 04 19:48:00 ubuntu systemd[4299]: Started TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003).
+12月 04 19:48:01 ubuntu bash[652856]: [serve] checkpoint/lychee_v4_mix_20000 on 127.0.0.1:8003 (free 15959 MiB)
+12月 04 19:48:02 ubuntu bash[652856]: JAX 0.5.3: NVIDIA RTX A4000; loading /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_20000
+12月 04 19:48:02 ubuntu bash[652856]: DIMS state_dim=18 action_dim=18 (norm_stats 18/18)
+12月 04 19:48:02 ubuntu bash[652856]: NORM_STATS /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_20000/assets/training_dataset/norm_stats.json
+12月 04 19:48:02 ubuntu bash[652856]: OBSERVATION sample:assets/recorded_obs.npz
+12月 04 19:48:21 ubuntu bash[652856]: JAX_GPU_PASS {"gpu": "NVIDIA RTX A4000", "prompt": "", "actions": [50, 18], "finite": true, "standard_first_s": 4.24, "rtc_first_s": 4.525, "rtc_warm_s": 0.33, "robot_commands_sent": 0}
+12月 04 19:48:21 ubuntu bash[652856]: Listening on 127.0.0.1:8003
+12月 04 19:48:21 ubuntu bash[652856]: INFO:websockets.server:server listening on 127.0.0.1:8003
+12月 04 19:48:22 ubuntu bash[652856]: INFO:websockets.server:connection rejected (200 OK)
+12月 04 19:49:53 ubuntu bash[652856]: INFO:websockets.server:connection open
+12月 04 19:50:37 ubuntu bash[652856]: INFO:websockets.server:connection open
+12月 04 19:56:00 ubuntu bash[652856]: INFO:websockets.server:connection open
+12月 04 20:04:07 ubuntu bash[652856]: INFO:websockets.server:connection open
+12月 04 20:06:05 ubuntu bash[652856]: INFO:websockets.server:connection open
+12月 04 20:08:19 ubuntu bash[652856]: INFO:websockets.server:connection open
+12月 04 20:13:39 ubuntu systemd[4299]: tron2-policy.service: Current command vanished from the unit file, execution of the command list won't be resumed.
+12月 04 20:13:39 ubuntu systemd[4299]: Stopping TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003)...
+12月 04 20:13:39 ubuntu bash[652856]: INFO:websockets.server:server closing
+12月 04 20:13:39 ubuntu bash[652856]: INFO:websockets.server:server closed
+12月 04 20:13:39 ubuntu bash[652856]: Traceback (most recent call last):
+12月 04 20:13:39 ubuntu bash[652856]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 118, in run
+12月 04 20:13:39 ubuntu bash[652856]:     return self._loop.run_until_complete(task)
+12月 04 20:13:39 ubuntu bash[652856]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12月 04 20:13:39 ubuntu bash[652856]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+12月 04 20:13:39 ubuntu bash[652856]:     return future.result()
+12月 04 20:13:39 ubuntu bash[652856]:            ^^^^^^^^^^^^^^^
+12月 04 20:13:39 ubuntu bash[652856]:   File "/home/lizhi/tron2_a4000_jax/src/openpi/serving/websocket_policy_server.py", line 46, in run
+12月 04 20:13:39 ubuntu bash[652856]:     await server.serve_forever()
+12月 04 20:13:39 ubuntu bash[652856]:   File "/home/lizhi/tron2_a4000_jax/.venv-jax/lib/python3.11/site-packages/websockets/asyncio/server.py", line 540, in serve_forever
+12月 04 20:13:39 ubuntu bash[652856]:     await self.server.serve_forever()
+12月 04 20:13:39 ubuntu bash[652856]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 370, in serve_forever
+12月 04 20:13:39 ubuntu bash[652856]:     await self._serving_forever_fut
+12月 04 20:13:39 ubuntu bash[652856]: asyncio.exceptions.CancelledError
+12月 04 20:13:39 ubuntu bash[652856]: During handling of the above exception, another exception occurred:
+12月 04 20:13:39 ubuntu bash[652856]: Traceback (most recent call last):
+12月 04 20:13:39 ubuntu bash[652856]:   File "/home/lizhi/Tron2_DSH/serve_tron2_jax_auto.py", line 228, in <module>
+12月 04 20:13:39 ubuntu bash[652856]:     main()
+12月 04 20:13:39 ubuntu bash[652856]:   File "/home/lizhi/Tron2_DSH/serve_tron2_jax_auto.py", line 223, in main
+12月 04 20:13:39 ubuntu bash[652856]:     WebsocketPolicyServer(policy, host=args.host, port=args.port, metadata=policy.metadata).serve_forever()
+12月 04 20:13:39 ubuntu bash[652856]:   File "/home/lizhi/tron2_a4000_jax/src/openpi/serving/websocket_policy_server.py", line 35, in serve_forever
+12月 04 20:13:39 ubuntu bash[652856]:     asyncio.run(self.run())
+12月 04 20:13:39 ubuntu bash[652856]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 190, in run
+12月 04 20:13:39 ubuntu bash[652856]:     return runner.run(main)
+12月 04 20:13:39 ubuntu bash[652856]:            ^^^^^^^^^^^^^^^^
+12月 04 20:13:39 ubuntu bash[652856]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 123, in run
+12月 04 20:13:39 ubuntu bash[652856]:     raise KeyboardInterrupt()
+12月 04 20:13:39 ubuntu bash[652856]: KeyboardInterrupt
+12月 04 20:13:40 ubuntu systemd[4299]: Stopped TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003).
+12月 04 20:13:40 ubuntu systemd[4299]: tron2-policy.service: Consumed 2min 32.149s CPU time.
+12月 04 20:13:40 ubuntu systemd[4299]: Started TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003).
+12月 04 20:13:40 ubuntu bash[657519]: [serve] checkpoint/lychee_v4_mix_29999 on 127.0.0.1:8003 (free 15959 MiB)
+12月 04 20:13:42 ubuntu bash[657519]: JAX 0.5.3: NVIDIA RTX A4000; loading /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_29999
+12月 04 20:13:42 ubuntu bash[657519]: DIMS state_dim=18 action_dim=18 (norm_stats 18/18)
+12月 04 20:13:42 ubuntu bash[657519]: NORM_STATS /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_29999/assets/training_dataset/norm_stats.json
+12月 04 20:13:42 ubuntu bash[657519]: OBSERVATION sample:assets/recorded_obs.npz
+12月 04 20:14:01 ubuntu bash[657519]: JAX_GPU_PASS {"gpu": "NVIDIA RTX A4000", "prompt": "", "actions": [50, 18], "finite": true, "standard_first_s": 4.083, "rtc_first_s": 4.508, "rtc_warm_s": 0.327, "robot_commands_sent": 0}
+12月 04 20:14:01 ubuntu bash[657519]: Listening on 127.0.0.1:8003
+12月 04 20:14:01 ubuntu bash[657519]: INFO:websockets.server:server listening on 127.0.0.1:8003
+12月 04 20:14:03 ubuntu bash[657519]: INFO:websockets.server:connection rejected (200 OK)
+12月 04 20:15:36 ubuntu bash[657519]: INFO:websockets.server:connection open
+12月 04 20:15:55 ubuntu bash[657519]: INFO:websockets.server:connection open
+12月 04 20:17:48 ubuntu bash[657519]: INFO:websockets.server:connection open
+12月 04 20:33:26 ubuntu bash[657519]: INFO:websockets.server:connection open
+12月 04 20:34:57 ubuntu bash[657519]: INFO:websockets.server:connection open
+12月 04 20:36:41 ubuntu bash[657519]: INFO:websockets.server:connection open
+12月 04 20:38:06 ubuntu bash[657519]: INFO:websockets.server:connection open
+12月 04 20:40:32 ubuntu bash[657519]: INFO:websockets.server:connection open
+12月 04 20:42:18 ubuntu bash[657519]: INFO:websockets.server:connection open
+12月 04 20:49:29 ubuntu systemd[4299]: tron2-policy.service: Current command vanished from the unit file, execution of the command list won't be resumed.
+12月 04 20:49:29 ubuntu systemd[4299]: Stopping TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003)...
+12月 04 20:49:29 ubuntu bash[657519]: INFO:websockets.server:server closing
+12月 04 20:49:29 ubuntu bash[657519]: INFO:websockets.server:server closed
+12月 04 20:49:29 ubuntu bash[657519]: Traceback (most recent call last):
+12月 04 20:49:29 ubuntu bash[657519]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 118, in run
+12月 04 20:49:29 ubuntu bash[657519]:     return self._loop.run_until_complete(task)
+12月 04 20:49:29 ubuntu bash[657519]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12月 04 20:49:29 ubuntu bash[657519]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+12月 04 20:49:29 ubuntu bash[657519]:     return future.result()
+12月 04 20:49:29 ubuntu bash[657519]:            ^^^^^^^^^^^^^^^
+12月 04 20:49:29 ubuntu bash[657519]:   File "/home/lizhi/tron2_a4000_jax/src/openpi/serving/websocket_policy_server.py", line 46, in run
+12月 04 20:49:29 ubuntu bash[657519]:     await server.serve_forever()
+12月 04 20:49:29 ubuntu bash[657519]:   File "/home/lizhi/tron2_a4000_jax/.venv-jax/lib/python3.11/site-packages/websockets/asyncio/server.py", line 540, in serve_forever
+12月 04 20:49:29 ubuntu bash[657519]:     await self.server.serve_forever()
+12月 04 20:49:29 ubuntu bash[657519]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 370, in serve_forever
+12月 04 20:49:29 ubuntu bash[657519]:     await self._serving_forever_fut
+12月 04 20:49:29 ubuntu bash[657519]: asyncio.exceptions.CancelledError
+12月 04 20:49:29 ubuntu bash[657519]: During handling of the above exception, another exception occurred:
+12月 04 20:49:29 ubuntu bash[657519]: Traceback (most recent call last):
+12月 04 20:49:29 ubuntu bash[657519]:   File "/home/lizhi/Tron2_DSH/serve_tron2_jax_auto.py", line 228, in <module>
+12月 04 20:49:29 ubuntu bash[657519]:     main()
+12月 04 20:49:29 ubuntu bash[657519]:   File "/home/lizhi/Tron2_DSH/serve_tron2_jax_auto.py", line 223, in main
+12月 04 20:49:29 ubuntu bash[657519]:     WebsocketPolicyServer(policy, host=args.host, port=args.port, metadata=policy.metadata).serve_forever()
+12月 04 20:49:29 ubuntu bash[657519]:   File "/home/lizhi/tron2_a4000_jax/src/openpi/serving/websocket_policy_server.py", line 35, in serve_forever
+12月 04 20:49:29 ubuntu bash[657519]:     asyncio.run(self.run())
+12月 04 20:49:29 ubuntu bash[657519]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 190, in run
+12月 04 20:49:29 ubuntu bash[657519]:     return runner.run(main)
+12月 04 20:49:29 ubuntu bash[657519]:            ^^^^^^^^^^^^^^^^
+12月 04 20:49:29 ubuntu bash[657519]:   File "/home/lizhi/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 123, in run
+12月 04 20:49:29 ubuntu bash[657519]:     raise KeyboardInterrupt()
+12月 04 20:49:29 ubuntu bash[657519]: KeyboardInterrupt
+12月 04 20:49:31 ubuntu systemd[4299]: Stopped TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003).
+12月 04 20:49:31 ubuntu systemd[4299]: tron2-policy.service: Consumed 3min 8.893s CPU time.
+12月 04 20:49:31 ubuntu systemd[4299]: Started TRON2 pi0.5 policy server (HTTP/WS on 127.0.0.1:8003).
+12月 04 20:49:31 ubuntu bash[662561]: [serve] checkpoint/lychee_v4_mix_15000 on 127.0.0.1:8003 (free 15959 MiB)
+12月 04 20:49:32 ubuntu bash[662561]: JAX 0.5.3: NVIDIA RTX A4000; loading /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_15000
+12月 04 20:49:32 ubuntu bash[662561]: DIMS state_dim=18 action_dim=18 (norm_stats 18/18)
+12月 04 20:49:32 ubuntu bash[662561]: NORM_STATS /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_15000/assets/training_dataset/norm_stats.json
+12月 04 20:49:32 ubuntu bash[662561]: OBSERVATION sample:assets/recorded_obs.npz
+12月 04 20:49:55 ubuntu bash[662561]: JAX_GPU_PASS {"gpu": "NVIDIA RTX A4000", "prompt": "", "actions": [50, 18], "finite": true, "standard_first_s": 4.17, "rtc_first_s": 4.43, "rtc_warm_s": 0.326, "robot_commands_sent": 0}
+12月 04 20:49:55 ubuntu bash[662561]: Listening on 127.0.0.1:8003
+12月 04 20:49:55 ubuntu bash[662561]: INFO:websockets.server:server listening on 127.0.0.1:8003
+12月 04 20:49:55 ubuntu bash[662561]: INFO:websockets.server:connection rejected (200 OK)
+12月 04 20:51:56 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 20:53:45 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 20:55:10 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 20:56:54 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 20:58:45 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 21:00:42 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 21:03:04 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 21:03:23 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 21:04:55 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 21:06:47 ubuntu bash[662561]: INFO:websockets.server:connection open
