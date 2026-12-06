@@ -7,6 +7,7 @@
 - [总体计划](PROJECT_PLAN.md) · [当前进度](PROGRESS.md) · [协作约定](AGENTS.md)
 - [双机同步规则](docs/sync_workflow.md)：本机和服务器如何交接文件、哪些内容不能上传
 - [Day 3 服务器离线推理清单](docs/runbooks/w01_d03_server_inference.md) · [Day 3 运行记录（2026-12-05）](docs/logs/server/w01_d03_lychee_v4_mix_20000_20261205-2156.md)
+- [Day 4 episode 数据审计清单](docs/runbooks/w01_d04_episode_audit.md) · [只读审计脚本](scripts/audit_lerobot_episode.py)（待真实数据实测）
 - [服务器交接清单](docs/server/handoff.md) · [2026-12-04 服务器信息](docs/server/information_2026-12-04.md)
 - [输入契约](docs/input_contract.md) · [OpenPI 固定版本](docs/openpi_upstream.md) · [环境报告](docs/environment.md)
 - [技术决策](docs/decisions.md) · [每日记录](docs/logs/)
