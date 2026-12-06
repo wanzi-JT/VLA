@@ -39,6 +39,8 @@ def main():
     parser.add_argument("--horizon", type=int, default=50)
     parser.add_argument("--norm-stats", type=Path, help="Optional OpenPI norm_stats.json")
     args = parser.parse_args()
+    if args.horizon < 1:
+        parser.error("--horizon must be positive")
     root = args.root.expanduser().resolve()
     info_path = root / "meta/info.json"
     info = json.loads(info_path.read_text(encoding="utf-8-sig"))
@@ -68,8 +70,36 @@ def main():
     steps = np.diff(frames)
     dt = np.diff(times)
     fps = float(info["fps"])
+    if fps <= 0:
+        raise ValueError("FPS must be positive")
     n = len(selected)
     cameras = sorted(k for k in info.get("features", {}) if k.startswith("observation.images."))
+    camera_storage = {}
+    for key in cameras:
+        feature = info["features"][key]
+        if feature.get("dtype") == "video":
+            prefix = f"videos/{key}/"
+            if not info.get("video_path"):
+                camera_storage[key] = {"status": "VIDEO_PATH_UNKNOWN"}
+                continue
+            video_vars = {"video_key": key, "episode_index": args.episode,
+                          "episode_chunk": args.episode // info.get("chunks_size", 1000)}
+            if prefix + "chunk_index" in row and prefix + "file_index" in row:
+                video_vars.update(chunk_index=row[prefix + "chunk_index"], file_index=row[prefix + "file_index"])
+            try:
+                video_rel = info["video_path"].format(**video_vars)
+            except KeyError:
+                camera_storage[key] = {"status": "VIDEO_PATH_UNKNOWN"}
+                continue
+            video = root / video_rel
+            camera_storage[key] = {
+                "storage": "video", "path": video_rel, "exists": video.is_file(),
+                "bytes": video.stat().st_size if video.is_file() else None,
+                "from_timestamp": row.get(prefix + "from_timestamp"),
+                "to_timestamp": row.get(prefix + "to_timestamp"),
+            }
+        else:
+            camera_storage[key] = {"storage": "embedded", "column_exists": key in schema.names}
     norm_report = "NOT PROVIDED"
     if args.norm_stats:
         norm_path = args.norm_stats.expanduser().resolve()
@@ -84,6 +114,7 @@ def main():
         "episode_length_metadata": row.get("length"), "rows": n,
         "data_file": rel, "data_file_bytes": path.stat().st_size,
         "camera_features": {key: info["features"][key] for key in cameras},
+        "camera_storage": camera_storage,
         "frame_columns": {key: str(schema.field(key).type) for key in schema.names},
         "state_shape": list(state.shape), "action_shape": list(action.shape),
         "state_width_18": bool(state.shape == (n, 18)),

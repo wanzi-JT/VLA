@@ -24,4 +24,4 @@ evidence/                   已脱敏、可核对的小型证据
   checkpoint-manifests/     checkpoint 身份清单；不是可加载的权重
 ```
 
-仓库根目录只保留入口文件。后续算法代码按 [总体计划](PROJECT_PLAN.md) 放入 `src/recap/`，配置、脚本、测试与实验摘要分别放入 `configs/`、`scripts/`、`tests/`、`experiments/`；这些目录尚未创建，不表示相关工作已完成。
+仓库根目录只保留入口文件。后续算法代码按 [总体计划](PROJECT_PLAN.md) 放入 `src/recap/`，配置、脚本、测试与实验摘要分别放入 `configs/`、`scripts/`、`tests/`、`experiments/`；目前 `scripts/` 仅有 Day 4 只读审计工具，其他目录按任务需要创建。
