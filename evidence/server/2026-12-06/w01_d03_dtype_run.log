@@ -1,0 +1,28 @@
+=== START 2026-12-06 14:04:44 CST ===
+host=ubuntu user=lizhi
+=== pre: service ===
+active
+name, memory.total [MiB], memory.used [MiB], memory.free [MiB]
+NVIDIA RTX A4000, 16376 MiB, 12197 MiB, 3778 MiB
+=== stop tron2-policy ===
+wait[1] used=15MiB
+=== probe 2026-12-06 14:04:46 ===
+JAX 0.5.3: NVIDIA RTX A4000; loading /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_20000
+DIMS state_dim=18 action_dim=18
+NORM_STATS /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_20000/assets/training_dataset/norm_stats.json
+OBSERVATION sample:assets/recorded_obs.npz
+JAX_GPU_PASS {"gpu": "NVIDIA RTX A4000", "prompt": "Pick a lychee and place it into the basket.", "actions": [50, 18], "finite": true, "standard_first_s": 18.561, "rtc_first_s": 18.692, "rtc_warm_s": 0.337, "robot_commands_sent": 0}
+DTYPES {"actions": {"dtype": "float64", "shape": [50, 18]}, "raw_actions": {"dtype": "float32", "shape": [50, 32]}, "standard_first_s": 18.561, "rtc_warm_s": 0.337}
+=== probe end code=0 wall=52s ===
+VRAM_PEAK_MIB=12203 samples=216
+VRAM_SAMPLES_TOP5=12203 12203 12203 12203 12201 
+memory.used [MiB], memory.free [MiB]
+15 MiB, 15959 MiB
+=== restart tron2-policy ===
+healthz=1
+12月 06 14:05:38 ubuntu bash[737302]: [ckpt] DIMS        state=18 actions=18
+12月 06 14:05:39 ubuntu bash[737290]: JAX 0.5.3: NVIDIA RTX A4000; loading /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_15000
+12月 06 14:05:39 ubuntu bash[737290]: DIMS state_dim=18 action_dim=18 (norm_stats 18/18)
+12月 06 14:06:03 ubuntu bash[737290]: JAX_GPU_PASS {"gpu": "NVIDIA RTX A4000", "prompt": "", "actions": [50, 18], "finite": true, "standard_first_s": 4.048, "rtc_first_s": 4.663, "rtc_warm_s": 0.328, "robot_commands_sent": 0}
+12月 06 14:06:03 ubuntu bash[737290]: Listening on 127.0.0.1:8003
+=== END 2026-12-06 14:06:04 ===

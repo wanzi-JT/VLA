@@ -1,0 +1,53 @@
+=== START 2026-12-05 21:56:20 CST ===
+host=ubuntu user=lizhi shell=/bin/bash
+=== pre: service ===
+active
+12月 04 20:55:10 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 20:56:54 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 20:58:45 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 21:00:42 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 21:03:04 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 21:03:23 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 21:04:55 ubuntu bash[662561]: INFO:websockets.server:connection open
+12月 04 21:06:47 ubuntu bash[662561]: INFO:websockets.server:connection open
+=== pre: nvidia-smi ===
+Sat Dec  5 21:56:21 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A4000               On  |   00000000:01:00.0 Off |                  Off |
+| 41%   46C    P8             14W /  140W |   12197MiB /  16376MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4348      G   /usr/lib/xorg/Xorg                        4MiB |
+|    0   N/A  N/A          662561      C   ...4000_jax/.venv-jax/bin/python      12170MiB |
++-----------------------------------------------------------------------------------------+
+=== stop tron2-policy ===
+wait[1] used=15MiB
+=== gpu free ===
+name, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+NVIDIA RTX A4000, 16376 MiB, 15 MiB, 15959 MiB, 0 %
+=== inference 2026-12-05 21:56:23 ===
+JAX 0.5.3: NVIDIA RTX A4000; loading /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_20000
+DIMS state_dim=18 action_dim=18 (norm_stats 18/18)
+NORM_STATS /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_20000/assets/training_dataset/norm_stats.json
+OBSERVATION sample:assets/recorded_obs.npz
+JAX_GPU_PASS {"gpu": "NVIDIA RTX A4000", "prompt": "", "actions": [50, 18], "finite": true, "standard_first_s": 20.246, "rtc_first_s": 19.579, "rtc_warm_s": 0.329, "robot_commands_sent": 0}
+=== inference end code=0 wall=57s ===
+name, memory.total [MiB], memory.used [MiB], memory.free [MiB]
+NVIDIA RTX A4000, 16376 MiB, 15 MiB, 15959 MiB
+=== restart tron2-policy ===
+healthz=0
+12月 05 21:57:21 ubuntu bash[718545]: JAX 0.5.3: NVIDIA RTX A4000; loading /home/lizhi/tron2_a4000_jax/checkpoint/lychee_v4_mix_15000
+12月 05 21:57:21 ubuntu bash[718545]: DIMS state_dim=18 action_dim=18 (norm_stats 18/18)
+=== END 2026-12-05 21:59:21 ===
