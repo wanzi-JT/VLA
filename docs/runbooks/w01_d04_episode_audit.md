@@ -1,6 +1,6 @@
 # W01-D04：LeRobot 单条 episode 只读审计
 
-状态：**待真实数据实测**。本机未找到获准使用的 LeRobot 数据集，且当前会话连接服务器超时。不要把实验室 VLA 的历史文档统计或 Day 3 的 `recorded_obs.npz` 当作本轮 episode 验收。
+状态：**已完成（2026-12-06 16:39，PASS）**。本轮在服务器读取 18 维 LeRobot episode，记录见 [w01_d04_20261206-1643.md](../logs/server/w01_d04_20261206-1643.md)。不要把实验室 VLA 的历史文档统计或 Day 3 的 `recorded_obs.npz` 当作本轮 episode 验收。
 
 ## 目标与原理
 

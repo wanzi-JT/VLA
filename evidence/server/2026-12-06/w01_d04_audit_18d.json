@@ -1,0 +1,177 @@
+{
+  "dataset_directory_name": "lerobot_dataset",
+  "info_sha256": "611c5bb930574120008b4ba1bbd6c32332b315c35870acdb1dbf33f00dcdcb15",
+  "version": "v3.0",
+  "fps": 30.0,
+  "episode_index": 0,
+  "episode_length_metadata": 1315,
+  "rows": 1315,
+  "data_file": "data/chunk-000/file-000.parquet",
+  "data_file_bytes": 341172,
+  "camera_features": {
+    "observation.images.cam_high": {
+      "dtype": "video",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channel"
+      ],
+      "info": {
+        "video.height": 480,
+        "video.width": 640,
+        "video.codec": "av1",
+        "video.pix_fmt": "yuv420p",
+        "video.is_depth_map": false,
+        "video.fps": 30.0,
+        "video.channels": 3
+      }
+    },
+    "observation.images.cam_left_wrist": {
+      "dtype": "video",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channel"
+      ],
+      "info": {
+        "video.height": 480,
+        "video.width": 640,
+        "video.codec": "av1",
+        "video.pix_fmt": "yuv420p",
+        "video.is_depth_map": false,
+        "video.fps": 30.0,
+        "video.channels": 3
+      }
+    },
+    "observation.images.cam_right_wrist": {
+      "dtype": "video",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channel"
+      ],
+      "info": {
+        "video.height": 480,
+        "video.width": 640,
+        "video.codec": "av1",
+        "video.pix_fmt": "yuv420p",
+        "video.is_depth_map": false,
+        "video.fps": 30.0,
+        "video.channels": 3
+      }
+    }
+  },
+  "camera_storage": {
+    "observation.images.cam_high": {
+      "storage": "video",
+      "path": "videos/observation.images.cam_high/chunk-000/file-000.mp4",
+      "exists": true,
+      "bytes": 49288938,
+      "from_timestamp": 0.0,
+      "to_timestamp": 43.833333333333336
+    },
+    "observation.images.cam_left_wrist": {
+      "storage": "video",
+      "path": "videos/observation.images.cam_left_wrist/chunk-000/file-000.mp4",
+      "exists": true,
+      "bytes": 31609305,
+      "from_timestamp": 0.0,
+      "to_timestamp": 43.833333333333336
+    },
+    "observation.images.cam_right_wrist": {
+      "storage": "video",
+      "path": "videos/observation.images.cam_right_wrist/chunk-000/file-000.mp4",
+      "exists": true,
+      "bytes": 37451600,
+      "from_timestamp": 0.0,
+      "to_timestamp": 43.833333333333336
+    }
+  },
+  "frame_columns": {
+    "observation.state": "list<element: double>",
+    "action": "list<element: double>",
+    "observation.ee_pose_right": "list<element: double>",
+    "observation.ee_pose_left": "list<element: double>",
+    "observation.ee_pose_cmd_left": "list<element: double>",
+    "observation.ee_pose_cmd_right": "list<element: double>",
+    "complementary_info.is_intervention": "double",
+    "frame_index": "int64",
+    "timestamp": "double",
+    "episode_index": "int64",
+    "index": "int64",
+    "task_index": "int64"
+  },
+  "state_shape": [
+    1315,
+    18
+  ],
+  "action_shape": [
+    1315,
+    18
+  ],
+  "state_width_18": true,
+  "action_width_18": true,
+  "episode_length_matches_metadata": true,
+  "state_all_finite": true,
+  "action_all_finite": true,
+  "frame_index_first_last": [
+    0,
+    1314
+  ],
+  "frame_step_nonunit": 0,
+  "timestamp_nonfinite": 0,
+  "timestamp_nonincreasing": 0,
+  "timestamp_dt_min_median_max_s": [
+    0.03333333333333144,
+    0.033333333333333215,
+    0.033333333333338544
+  ],
+  "timestamp_dt_expected_s": 0.03333333333333333,
+  "timestamp_dt_outside_25pct": 0,
+  "horizon": 50,
+  "full_window_starts_if_contiguous": 1266,
+  "first_full_window_frames": [
+    0,
+    49
+  ],
+  "last_full_window_frames": [
+    1265,
+    1314
+  ],
+  "task_index_distinct": [
+    0
+  ],
+  "normalization": {
+    "sha256": "7d4223a3399b62e7ecb1d93d2e468958514a5077523e9d029354a301481efe61",
+    "field_lengths": {
+      "state": {
+        "mean": 18,
+        "std": 18,
+        "q01": 18,
+        "q99": 18
+      },
+      "actions": {
+        "mean": 18,
+        "std": 18,
+        "q01": 18,
+        "q99": 18
+      }
+    }
+  },
+  "metadata_only": true
+}
