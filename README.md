@@ -9,6 +9,7 @@
 - [Day 3 服务器离线推理清单](docs/runbooks/w01_d03_server_inference.md) · [Day 3 运行记录（2026-12-05）](docs/logs/server/w01_d03_lychee_v4_mix_20000_20261205-2156.md)
 - [Day 4 服务器 episode 审计记录（2026-12-06）](docs/logs/server/w01_d04_20261206-1643.md)
 - [Day 4 episode 数据审计清单](docs/runbooks/w01_d04_episode_audit.md) · [只读审计脚本](scripts/audit_lerobot_episode.py)
+- [Day 5 服务器单样本加载清单](docs/runbooks/w01_d05_sample_preflight.md) · [只读检查脚本](scripts/check_d05_sample.py)
 - [服务器交接清单](docs/server/handoff.md) · [2026-12-04 服务器信息](docs/server/information_2026-12-04.md)
 - [输入契约](docs/input_contract.md) · [OpenPI 固定版本](docs/openpi_upstream.md) · [环境报告](docs/environment.md)
 - [技术决策](docs/decisions.md) · [每日记录](docs/logs/)
